@@ -19,13 +19,13 @@ jobs:
         with:
           host: ${{ secrets.IP }}
           username: ${{ secrets.USERNAME }}
-          password: ${{ secrets.PASSWORD }}
+          key: ${{ secrets.PASSWORD }}
           script: |
-            cd /home/umang30/6weeks_umang_MEAN
+            cd /home/ubuntu/6weeks_umang_MEAN
             git pull origin main
             sudo npm i
             sudo npm run build
-            pm2 delete "6weeks_umang_MEAN" 
-            sudo npm i http-server -g
+             
+            
             cd dist/front-end/
             pm2 start --name "Frontend" http-server -- -p 4200 -d false || pm2 save 
